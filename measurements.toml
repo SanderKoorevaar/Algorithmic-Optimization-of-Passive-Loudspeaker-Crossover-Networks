@@ -1,0 +1,17 @@
+[woofer]
+impedance_magnitude = "data/impedance/Bass_abs_Z.csv"
+impedance_phase = "data/impedance/Bass_phase.csv"
+acoustic_magnitude = "data/acoustic/Bass_acoustic amplitude response.xlsx"
+acoustic_phase = "data/acoustic/Bass_acoustic phase response.xlsx"
+
+[midrange]
+impedance_magnitude = "data/impedance/Mid_abs_Z.csv"
+impedance_phase = "data/impedance/Mid_phase.csv"
+acoustic_magnitude = "data/acoustic/Mid_acoustic amplitude response.xlsx"
+acoustic_phase = "data/acoustic/Mid_acoustic phase response.xlsx"
+
+[tweeter]
+impedance_magnitude = "data/impedance/High_abs_Z.csv"
+impedance_phase = "data/impedance/High_phase.csv"
+acoustic_magnitude = "data/acoustic/High_acoustic amplitude response.xlsx"
+acoustic_phase = "data/acoustic/High_acoustic phase response.xlsx"
