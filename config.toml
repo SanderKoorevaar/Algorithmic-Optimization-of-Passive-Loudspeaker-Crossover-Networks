@@ -2,3 +2,7 @@
 start = 20
 stop = 20000
 samples = 10000
+
+[csv]
+separator = ";"
+decimal = ","
