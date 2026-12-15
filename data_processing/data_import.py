@@ -4,12 +4,12 @@ import numpy as np
 import pandas as pd
 
 
-def read_measurement(measurement_path, csv_separator=';', decimal_separator=','):
+def read_measurement(measurement_path, csv_separator=';', decimal=','):
     file_type = Path(measurement_path).suffix.lower()
 
     match file_type:
         case '.csv':
-            data = pd.read_csv(measurement_path, sep=csv_separator, decimal=decimal_separator)
+            data = pd.read_csv(measurement_path, sep=csv_separator, decimal=decimal)
         case '.xlsx' | '.xls':
             data = pd.read_excel(measurement_path)
         case _:
@@ -18,10 +18,10 @@ def read_measurement(measurement_path, csv_separator=';', decimal_separator=',')
     return data.to_numpy(dtype=float)
 
 
-def load_driver_data(driver_name, driver_data, frequency):
+def load_driver_data(driver_name, driver_data, frequency, csv_settings):
     interpolated_measurements = {}
     for measurement_type in driver_data:
-        data = read_measurement(driver_data[measurement_type])
+        data = read_measurement(driver_data[measurement_type], csv_separator=csv_settings["separator"], decimal=csv_settings["decimal"])
 
         if measurement_type.endswith("_phase"):
             data[:, 1] = np.unwrap(data[:, 1], period=360)
@@ -38,44 +38,47 @@ def load_driver_data(driver_name, driver_data, frequency):
         )
 
     impedance_magnitude = interpolated_measurements["impedance_magnitude"]
-    impedance_phase = np.deg2rad(interpolated_measurements["impedance_phase"])
-    complex_impedance = impedance_magnitude * np.exp(1j * impedance_phase)
+    impedance_phase = interpolated_measurements["impedance_phase"]
+    complex_impedance = impedance_magnitude * np.exp(1j * np.deg2rad(impedance_phase))
 
     acoustic_magnitude = interpolated_measurements["acoustic_magnitude"]
-    acoustic_phase = np.deg2rad(interpolated_measurements["acoustic_phase"])
-    complex_acoustic_response = acoustic_magnitude * np.exp(1j * acoustic_phase)
+    acoustic_phase = interpolated_measurements["acoustic_phase"]
+    complex_acoustic_response = acoustic_magnitude * np.exp(1j * np.deg2rad(acoustic_phase))
 
     interpolated_data = {
         "name": driver_name,
-        "impedance": complex_impedance,
-        "acoustic_response": complex_acoustic_response
+        "impedance": complex_impedance, # Ω
+        "acoustic_response": complex_acoustic_response, # linear amplitude ratio
+        "impedance_magnitude": impedance_magnitude, # Ω
+        "impedance_phase": impedance_phase, # degree
+        "acoustic_magnitude": acoustic_magnitude, # Linear amplitude ratio
+        "acoustic_phase": acoustic_phase # degree
     }
 
     return interpolated_data
 
 
-def load_all_drivers(measurements, frequency):
+def load_all_drivers(measurements, frequency, csv_settings):
     measurement_data = []
     for driver_name, driver_data in measurements.items():
-        measurement_data.append(load_driver_data(driver_name, driver_data, frequency))
+        measurement_data.append(load_driver_data(driver_name, driver_data, frequency, csv_settings))
 
     return measurement_data
 
-# returned data structure:
 # frequency                       NumPy array
 # │
 # measurement_data                List
 # ├── [0]                         Dictionary
 # │   ├── name                    String
 # │   ├── impedance               Complex NumPy array
-# │   └── acoustic_response       Complex NumPy array
+# │   ├── acoustic_response       Complex NumPy array
+# │   ├── impedance_magnitude     Float NumPy array (Ω)
+# │   ├── impedance_phase         Float NumPy array (deg)
+# │   ├── acoustic_magnitude      Float NumPy array (linear)
+# │   └── acoustic_phase          Float NumPy array (deg)
 # │
 # ├── [1]                         Dictionary
-# │   ├── name                    String
-# │   ├── impedance               Complex NumPy array
-# │   └── acoustic_response       Complex NumPy array
+# │   └── ...
 # │
 # └── [2]                         Dictionary
-#     ├── name                    String
-#     ├── impedance               Complex NumPy array
-#     └── acoustic_response       Complex NumPy array
+#     └── ...
