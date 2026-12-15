@@ -21,7 +21,11 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
 def load_driver_data(driver_name, driver_data, frequency, csv_settings):
     interpolated_measurements = {}
     for measurement_type in driver_data:
-        data = read_measurement(driver_data[measurement_type], csv_separator=csv_settings["separator"], decimal=csv_settings["decimal"])
+        data = read_measurement(
+            driver_data[measurement_type],
+            csv_separator=csv_settings["separator"],
+            decimal=csv_settings["decimal"]
+        )
 
         if measurement_type.endswith("_phase"):
             data[:, 1] = np.unwrap(data[:, 1], period=360)

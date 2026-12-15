@@ -14,7 +14,11 @@ with open("config.toml", "rb") as file:
 with open("measurements.toml", "rb") as file:
     measurements = tomllib.load(file)
 
-frequency = np.array(np.geomspace(config["range"]["start"], config["range"]["stop"], config["range"]["samples"]))
+frequency = np.array(np.geomspace(
+    config["range"]["start"],
+    config["range"]["stop"],
+    config["range"]["samples"]
+))
 measurement_data = data_import.load_all_drivers(measurements, frequency, config["csv"])
 
 for i in range(0, 3):
