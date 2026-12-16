@@ -13,5 +13,18 @@ def start():
 
     console.print(Panel(Align.center("Algorithmic-Optimization-of-Passive-Loudspeaker-Crossover-Networks")))
 
-def show_results(component_names, component_values):
-    console.print("results")
+def show_results(measurement_data, frequency):
+    console = Console()
+
+    print(frequency)
+    console.rule()
+
+    for data in measurement_data:
+        print(f"name: {data["name"]}")
+        print("")
+        print(f"impedance: {data["impedance"]}")
+        print("")
+        print(f"acoustic response: {data["acoustic_response"]}")
+        print("")
+        console.rule()
+        print("")

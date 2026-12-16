@@ -41,12 +41,4 @@ plt.xlabel("frequency in Hertz")
 plt.ylabel("amplitude in dB")
 plt.show()
 
-for data in measurement_data:
-    print(f"name: {data["name"]}")
-    print("")
-    print(f"impedance: {data["impedance"]}")
-    print("")
-    print(f"acoustic response: {data["acoustic_response"]}")
-    print("")
-    print("-" * 100)
-    print("")
+terminal.show_results(measurement_data, frequency)
