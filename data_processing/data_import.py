@@ -29,7 +29,7 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
                 variable_names=["xdata", "ydata"]
             )
 
-            data = float(np.column_stack((mat["xdata"], mat["ydata"])))
+            data = np.column_stack((mat["xdata"], mat["ydata"])).astype(float)
 
         case _:
             raise ValueError(f"unsupported file type: {file_type}")
@@ -39,12 +39,12 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
 
 def load_driver_data(driver_name, driver_config, frequency, csv_settings):
     interpolated_measurements = {}
-    for measurement_type in driver_config:
+    for measurement_type, measurement_path in driver_config.items():
         if measurement_type.startswith("_"):
             continue
 
         measurement = read_measurement(
-            driver_config[measurement_type],
+            measurement_path,
             csv_separator=csv_settings["separator"],
             decimal=csv_settings["decimal"]
         )
