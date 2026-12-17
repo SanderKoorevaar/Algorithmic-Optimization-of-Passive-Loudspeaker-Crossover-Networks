@@ -1,3 +1,6 @@
+[files]
+drivers = "drivers.toml"
+
 [range]
 start = 20
 stop = 20000
@@ -6,3 +9,21 @@ samples = 10000
 [csv]
 separator = ";"
 decimal = ","
+
+[components.resistor]
+initial = 4.7
+minimum = 0.1
+maximum = 30.0
+scale = 1.0
+
+[components.capacitor]
+initial = 10e-6
+minimum = 0.1e-6
+maximum = 220e-6
+scale = 1e-6
+
+[components.inductor]
+initial = 1e-3
+minimum = 0.01e-3
+maximum = 10e-3
+scale = 1e-3

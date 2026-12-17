@@ -11,18 +11,18 @@ terminal.start()
 with open("config.toml", "rb") as file:
     config = tomllib.load(file)
 
-with open("measurements.toml", "rb") as file:
-    measurements = tomllib.load(file)
+with open(config["files"]["drivers"], "rb") as file:
+    drivers_config = tomllib.load(file)
 
 frequency = np.array(np.geomspace(
     config["range"]["start"],
     config["range"]["stop"],
     config["range"]["samples"]
 ))
-measurement_data = data_import.load_all_drivers(measurements, frequency, config["csv"])
+processed_drivers = data_import.load_all_drivers(drivers_config, frequency, config["csv"])
 
 for i in range(0, 3):
-    plt.plot(frequency, np.abs(measurement_data[i]["impedance_magnitude"]))
+    plt.plot(frequency, np.abs(processed_drivers[i]["impedance_magnitude"]))
 
 plt.xscale("log")
 plt.grid(True, which="both", ls="-")
@@ -32,7 +32,7 @@ plt.ylabel("impedance")
 plt.show()
 
 for i in range(0, 3):
-    plt.plot(frequency, 20 * np.log10(np.abs(measurement_data[i]["acoustic_magnitude"])))
+    plt.plot(frequency, 20 * np.log10(np.abs(processed_drivers[i]["acoustic_magnitude"])))
 
 plt.xscale("log")
 plt.grid(True, which="both", ls="-")
@@ -41,4 +41,4 @@ plt.xlabel("frequency in Hertz")
 plt.ylabel("amplitude in dB")
 plt.show()
 
-terminal.show_results(measurement_data, frequency)
+terminal.show_results(processed_drivers, frequency)

@@ -1,8 +1,36 @@
+# [name]
+# impedance_magnitude = "file_path"
+# impedance_phase = "file_path"
+# acoustic_magnitude = "file_path"
+# acoustic_phase = "file_path"
+#
+# topologies = [
+#     "low_pass_1",
+#     "low_pass_2",
+#     "low_pass_3",
+#     "band_pass_2",
+#     "band_pass_4",
+#     "high_pass_1",
+#     "high_pass_2",
+#     "high_pass_3",
+#     "series_notch",
+#     "shunt_notch",
+#     "low_shelf",
+#     "high_shelf",
+#     "l_pad",
+#     "zobel",
+#     "all_pass_2"
+# ]
+
 [woofer]
 impedance_magnitude = "data/impedance/Bass_abs_Z.csv"
 impedance_phase = "data/impedance/Bass_phase.csv"
 acoustic_magnitude = "data/acoustic/Bass_acoustic amplitude response.xlsx"
 acoustic_phase = "data/acoustic/Bass_acoustic phase response.xlsx"
+
+_topologies = [
+    "low_pass_2"
+]
 
 [midrange]
 impedance_magnitude = "data/impedance/Mid_abs_Z.csv"
@@ -10,8 +38,16 @@ impedance_phase = "data/impedance/Mid_phase.csv"
 acoustic_magnitude = "data/acoustic/Mid_acoustic amplitude response.xlsx"
 acoustic_phase = "data/acoustic/Mid_acoustic phase response.xlsx"
 
+_topologies = [
+    "band_pass_4"
+]
+
 [tweeter]
 impedance_magnitude = "data/impedance/High_abs_Z.csv"
 impedance_phase = "data/impedance/High_phase.csv"
 acoustic_magnitude = "data/acoustic/High_acoustic amplitude response.xlsx"
 acoustic_phase = "data/acoustic/High_acoustic phase response.xlsx"
+
+_topologies = [
+    "high_pass_2"
+]

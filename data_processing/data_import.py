@@ -18,28 +18,33 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
     return data.to_numpy(dtype=float)
 
 
-def load_driver_data(driver_name, driver_data, frequency, csv_settings):
+def load_driver_data(driver_name, driver_config, frequency, csv_settings):
     interpolated_measurements = {}
-    for measurement_type in driver_data:
-        data = read_measurement(
-            driver_data[measurement_type],
+    for measurement_type in driver_config:
+        if measurement_type.startswith("_"):
+            continue
+
+        measurement = read_measurement(
+            driver_config[measurement_type],
             csv_separator=csv_settings["separator"],
             decimal=csv_settings["decimal"]
         )
 
         if measurement_type.endswith("_phase"):
-            data[:, 1] = np.unwrap(data[:, 1], period=360)
+            measurement[:, 1] = np.unwrap(measurement[:, 1], period=360)
 
         if measurement_type == "acoustic_magnitude":
-            data[:, 1] = 10 ** (data[:, 1] / 20)
+            measurement[:, 1] = 10 ** (measurement[:, 1] / 20)
 
         interpolated_measurements[measurement_type] = np.interp(
             frequency,
-            data[:, 0],
-            data[:, 1],
+            measurement[:, 0],
+            measurement[:, 1],
             left=np.nan,
             right=np.nan
         )
+
+        print(f"imported {driver_name}: {measurement_type}")
 
     impedance_magnitude = interpolated_measurements["impedance_magnitude"]
     impedance_phase = interpolated_measurements["impedance_phase"]
@@ -49,7 +54,7 @@ def load_driver_data(driver_name, driver_data, frequency, csv_settings):
     acoustic_phase = interpolated_measurements["acoustic_phase"]
     complex_acoustic_response = acoustic_magnitude * np.exp(1j * np.deg2rad(acoustic_phase))
 
-    interpolated_data = {
+    processed_driver = {
         "name": driver_name,
         "impedance": complex_impedance, # Ω
         "acoustic_response": complex_acoustic_response, # linear amplitude ratio
@@ -59,19 +64,19 @@ def load_driver_data(driver_name, driver_data, frequency, csv_settings):
         "acoustic_phase": acoustic_phase # degree
     }
 
-    return interpolated_data
+    return processed_driver
 
 
-def load_all_drivers(measurements, frequency, csv_settings):
-    measurement_data = []
-    for driver_name, driver_data in measurements.items():
-        measurement_data.append(load_driver_data(driver_name, driver_data, frequency, csv_settings))
+def load_all_drivers(drivers_config, frequency, csv_settings):
+    processed_drivers = []
+    for driver_name, driver_config in drivers_config.items():
+        processed_drivers.append(load_driver_data(driver_name, driver_config, frequency, csv_settings))
 
-    return measurement_data
+    return processed_drivers
 
 # frequency                       NumPy array
 # │
-# measurement_data                List
+# processed_drivers               List
 # ├── [0]                         Dictionary
 # │   ├── name                    String
 # │   ├── impedance               Complex NumPy array
