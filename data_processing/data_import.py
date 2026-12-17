@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import numpy as np
+import scipy.io
 import pandas as pd
 
 
@@ -9,13 +10,31 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
 
     match file_type:
         case '.csv':
-            data = pd.read_csv(measurement_path, sep=csv_separator, decimal=decimal)
+            data = pd.read_csv(
+                measurement_path,
+                sep=csv_separator,
+                decimal=decimal
+            ).to_numpy(dtype=float)
+
         case '.xlsx' | '.xls':
-            data = pd.read_excel(measurement_path)
+            data = pd.read_excel(
+                measurement_path
+            ).to_numpy(dtype=float)
+
+        case '.mat':
+            mat = scipy.io.loadmat(
+                measurement_path,
+                spmatrix=False,
+                squeeze_me=True,
+                variable_names=["xdata", "ydata"]
+            )
+
+            data = float(np.column_stack((mat["xdata"], mat["ydata"])))
+
         case _:
             raise ValueError(f"unsupported file type: {file_type}")
 
-    return data.to_numpy(dtype=float)
+    return data
 
 
 def load_driver_data(driver_name, driver_config, frequency, csv_settings):
