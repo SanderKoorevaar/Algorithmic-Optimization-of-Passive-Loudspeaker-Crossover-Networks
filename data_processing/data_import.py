@@ -5,7 +5,7 @@ import scipy.io
 import pandas as pd
 
 
-def read_measurement(measurement_path, csv_separator=';', decimal=','):
+def read_measurement(measurement_path: str | Path, csv_separator: str = ';', decimal: str = ',') -> np.ndarray:
     file_type = Path(measurement_path).suffix.lower()
 
     match file_type:
@@ -29,7 +29,7 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
                 variable_names=["xdata", "ydata"]
             )
 
-            data = np.column_stack((mat["xdata"], mat["ydata"])).astype(float)
+            data = np.column_stack((mat["xdata"], mat["ydata"])).astype(float, copy=False)
 
         case _:
             raise ValueError(f"unsupported file type: {file_type}")
@@ -37,7 +37,13 @@ def read_measurement(measurement_path, csv_separator=';', decimal=','):
     return data
 
 
-def load_driver_data(driver_name, driver_config, frequency, csv_settings):
+def load_driver_data(
+        driver_name: str,
+        driver_config: dict,
+        frequency: np.ndarray,
+        csv_settings: dict
+) -> dict[str, str | dict]:
+
     interpolated_measurements = {}
     for measurement_type, measurement_path in driver_config.items():
         if measurement_type.startswith("_"):
@@ -75,18 +81,23 @@ def load_driver_data(driver_name, driver_config, frequency, csv_settings):
 
     processed_driver = {
         "name": driver_name,
-        "impedance": complex_impedance, # Ω
+        "impedance": complex_impedance,                 # Ω
         "acoustic_response": complex_acoustic_response, # linear amplitude ratio
-        "impedance_magnitude": impedance_magnitude, # Ω
-        "impedance_phase": impedance_phase, # degree
-        "acoustic_magnitude": acoustic_magnitude, # Linear amplitude ratio
-        "acoustic_phase": acoustic_phase # degree
+        "impedance_magnitude": impedance_magnitude,     # Ω
+        "impedance_phase": impedance_phase,             # degree
+        "acoustic_magnitude": acoustic_magnitude,       # Linear amplitude ratio
+        "acoustic_phase": acoustic_phase                # degree
     }
 
     return processed_driver
 
 
-def load_all_drivers(drivers_config, frequency, csv_settings):
+def load_all_drivers(
+        drivers_config: dict,
+        frequency: np.ndarray,
+        csv_settings: dict
+) -> list[dict[str, str | np.ndarray]]:
+
     processed_drivers = []
     for driver_name, driver_config in drivers_config.items():
         processed_drivers.append(load_driver_data(driver_name, driver_config, frequency, csv_settings))
