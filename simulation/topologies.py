@@ -3,73 +3,135 @@ import numpy as np
 type TopologyResult = tuple[np.ndarray, np.ndarray]
 type Components = tuple[float, ...]
 
-def low_pass_1(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def low_pass_1(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def low_pass_2(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def low_pass_2(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def low_pass_3(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def low_pass_3(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def band_pass_2(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def band_pass_2(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def band_pass_4(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def band_pass_4(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def high_pass_1(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def high_pass_1(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def high_pass_2(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
+
+def high_pass_2(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def high_pass_3(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def high_pass_3(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def series_notch(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def series_notch(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def shunt_notch(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def shunt_notch(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def low_shelf(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def low_shelf(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def high_shelf(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def high_shelf(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def l_pad(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def l_pad(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def zobel(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def zobel(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
 
-def all_pass_2(frequency: np.ndarray, driver_impedance: np.ndarray, components: Components) -> TopologyResult:
 
+def all_pass_2(
+    frequency: np.ndarray,
+    driver_impedance: np.ndarray,
+    components: Components,
+) -> TopologyResult:
     return transfer, input_impedance
+
 
 TOPOLOGIES = {
     "low_pass_1": {
         "function": low_pass_1,
-        "components": ("L1",)
+        "components": ("L1",),
     },
     "low_pass_2": {
         "function": low_pass_2,
-        "components": ("L1", "C1")
+        "components": ("L1", "C1"),
     }
     "low_pass_3": {
         "function": low_pass_3,
@@ -106,5 +168,5 @@ TOPOLOGIES = {
     }
     "zobel": {
         "function": zobel,
-    }
+    },
 }

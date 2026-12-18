@@ -5,7 +5,11 @@ import scipy.io
 import pandas as pd
 
 
-def read_measurement(measurement_path: str | Path, csv_separator: str = ';', decimal: str = ',') -> np.ndarray:
+def read_measurement(
+    measurement_path: str | Path,
+    csv_separator: str = ';',
+    decimal: str = ',',
+) -> np.ndarray:
     file_type = Path(measurement_path).suffix.lower()
 
     match file_type:
@@ -13,12 +17,12 @@ def read_measurement(measurement_path: str | Path, csv_separator: str = ';', dec
             data = pd.read_csv(
                 measurement_path,
                 sep=csv_separator,
-                decimal=decimal
+                decimal=decimal,
             ).to_numpy(dtype=float)
 
         case '.xlsx' | '.xls':
             data = pd.read_excel(
-                measurement_path
+                measurement_path,
             ).to_numpy(dtype=float)
 
         case '.mat':
@@ -26,10 +30,13 @@ def read_measurement(measurement_path: str | Path, csv_separator: str = ';', dec
                 measurement_path,
                 spmatrix=False,
                 squeeze_me=True,
-                variable_names=["xdata", "ydata"]
+                variable_names=["xdata", "ydata"],
             )
 
-            data = np.column_stack((mat["xdata"], mat["ydata"])).astype(float, copy=False)
+            data = np.column_stack((mat["xdata"], mat["ydata"])).astype(
+                float,
+                copy=False,
+            )
 
         case _:
             raise ValueError(f"unsupported file type: {file_type}")
@@ -38,11 +45,11 @@ def read_measurement(measurement_path: str | Path, csv_separator: str = ';', dec
 
 
 def load_driver_data(
-        driver_name: str,
-        driver_config: dict,
-        frequency: np.ndarray,
-        csv_settings: dict
-) -> dict[str, str | dict]:
+    driver_name: str,
+    driver_config: dict,
+    frequency: np.ndarray,
+    csv_settings: dict,
+) -> dict[str, str | np.ndarray]:
 
     interpolated_measurements = {}
     for measurement_type, measurement_path in driver_config.items():
@@ -52,7 +59,7 @@ def load_driver_data(
         measurement = read_measurement(
             measurement_path,
             csv_separator=csv_settings["separator"],
-            decimal=csv_settings["decimal"]
+            decimal=csv_settings["decimal"],
         )
 
         if measurement_type.endswith("_phase"):
@@ -66,7 +73,7 @@ def load_driver_data(
             measurement[:, 0],
             measurement[:, 1],
             left=np.nan,
-            right=np.nan
+            right=np.nan,
         )
 
         print(f"imported {driver_name}: {measurement_type}")
@@ -77,30 +84,34 @@ def load_driver_data(
 
     acoustic_magnitude = interpolated_measurements["acoustic_magnitude"]
     acoustic_phase = interpolated_measurements["acoustic_phase"]
-    complex_acoustic_response = acoustic_magnitude * np.exp(1j * np.deg2rad(acoustic_phase))
+    complex_acoustic_response = acoustic_magnitude * np.exp(
+        1j * np.deg2rad(acoustic_phase),
+    )
 
     processed_driver = {
         "name": driver_name,
-        "impedance": complex_impedance,                 # Ω
-        "acoustic_response": complex_acoustic_response, # linear amplitude ratio
-        "impedance_magnitude": impedance_magnitude,     # Ω
-        "impedance_phase": impedance_phase,             # degree
-        "acoustic_magnitude": acoustic_magnitude,       # Linear amplitude ratio
-        "acoustic_phase": acoustic_phase                # degree
+        "impedance": complex_impedance,  # Ω
+        "acoustic_response": complex_acoustic_response,  # linear amplitude ratio
+        "impedance_magnitude": impedance_magnitude,  # Ω
+        "impedance_phase": impedance_phase,  # degree
+        "acoustic_magnitude": acoustic_magnitude,  # Linear amplitude ratio
+        "acoustic_phase": acoustic_phase,  # degree
     }
 
     return processed_driver
 
 
 def load_all_drivers(
-        drivers_config: dict,
-        frequency: np.ndarray,
-        csv_settings: dict
+    drivers_config: dict,
+    frequency: np.ndarray,
+    csv_settings: dict,
 ) -> list[dict[str, str | np.ndarray]]:
 
     processed_drivers = []
     for driver_name, driver_config in drivers_config.items():
-        processed_drivers.append(load_driver_data(driver_name, driver_config, frequency, csv_settings))
+        processed_drivers.append(
+            load_driver_data(driver_name, driver_config, frequency, csv_settings),
+        )
 
     return processed_drivers
 
