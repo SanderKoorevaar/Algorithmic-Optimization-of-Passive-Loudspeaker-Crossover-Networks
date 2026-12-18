@@ -53,6 +53,7 @@ def load_driver_data(
 
     interpolated_measurements = {}
     for measurement_type, measurement_path in driver_config.items():
+        # Keys starting with "_" are reserved for driver configuration metadata.
         if measurement_type.startswith("_"):
             continue
 
@@ -62,6 +63,7 @@ def load_driver_data(
             decimal=csv_settings["decimal"],
         )
 
+        # Unwrap phase before interpolation to avoid discontinuities at ±180°
         if measurement_type.endswith("_phase"):
             measurement[:, 1] = np.unwrap(measurement[:, 1], period=360)
 
