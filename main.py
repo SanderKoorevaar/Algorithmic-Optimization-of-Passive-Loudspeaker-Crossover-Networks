@@ -21,6 +21,8 @@ frequency = np.array(
         config["range"]["samples"],
     ),
 )
+omega = frequency * 2 * np.pi
+
 processed_drivers = data_import.load_all_drivers(
     drivers_config,
     frequency,
